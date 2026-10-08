@@ -201,8 +201,16 @@ stuffs["student_number"] = stuffs["student_number"].str.upper()
 print("\n\n-----役員-----")
 print(stuffs)
 
+# docxの並び順(=役職順)をソートキーにする
+stuffs["position_order"] = pd.factorize(stuffs["position"])[0]
+
 # stuffsとdfを結合する
 df = df.merge(stuffs, on="student_number", how="left")
+
+# 役職順に並べ、役員を上に持ってくる
+df = df.sort_values("position_order", na_position="last", kind="stable").drop(
+    columns="position_order"
+)
 
 # done!
 print("\n\n")
@@ -230,3 +238,6 @@ with pd.ExcelWriter(
         index=False,
         header=False,
     )
+
+    # 団体名を記入
+    writer.sheets["部員名簿"]["B4"] = "デジクリ"

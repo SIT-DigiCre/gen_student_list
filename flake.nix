@@ -18,8 +18,6 @@
                   pandas
                   pandas-stubs
 
-                  numpy
-
                   phonenumbers
 
                   python-docx

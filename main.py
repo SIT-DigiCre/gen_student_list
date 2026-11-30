@@ -4,7 +4,7 @@ from pathlib import Path
 from shutil import copyfile
 from sys import argv, exit
 from phonenumbers import parse, format_number, is_valid_number, PhoneNumberFormat
-from numpy import nan
+from math import nan
 from docx import Document
 
 if len(argv) < 4:

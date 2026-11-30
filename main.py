@@ -1,4 +1,7 @@
 import pandas as pd
+from datetime import date
+from pathlib import Path
+from shutil import copyfile
 from sys import argv, exit
 from phonenumbers import parse, format_number, is_valid_number, PhoneNumberFormat
 from numpy import nan
@@ -216,8 +219,14 @@ df = df.sort_values("position_order", na_position="last", kind="stable").drop(
 print("\n\n")
 print(df)
 
+# テンプレートを破壊するのをやめる
+out_dir = Path("out")
+out_dir.mkdir(exist_ok=True)
+output = out_dir / f"部員名簿{date.today():%Y-%m-%d}.xlsx"
+copyfile(argv[2], output)
+
 with pd.ExcelWriter(
-    argv[2], engine="openpyxl", mode="a", if_sheet_exists="overlay"
+    output, engine="openpyxl", mode="a", if_sheet_exists="overlay"
 ) as writer:
     df[
         [

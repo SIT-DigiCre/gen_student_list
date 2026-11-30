@@ -1,11 +1,12 @@
-import pandas as pd
 from datetime import date
+from math import nan
 from pathlib import Path
 from shutil import copyfile
 from sys import argv, exit
-from phonenumbers import parse, format_number, is_valid_number, PhoneNumberFormat
-from math import nan
+
+import pandas as pd
 from docx import Document
+from phonenumbers import PhoneNumberFormat, format_number, is_valid_number, parse
 
 if len(argv) < 4:
     print(
